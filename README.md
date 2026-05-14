@@ -94,6 +94,23 @@ sudo pacman -S --needed base-devel ncurses
 brew install ncurses automake autoconf gcc
 ~~~
 
+**Windows (MSYS2 / UCRT64)**
+~~~ shell
+pacman -S --needed git base-devel autoconf automake libtool pkgconf \
+  mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-ncurses
+~~~
+
+Then build from the `UCRT64` MSYS2 shell with:
+~~~ shell
+./autogen.sh
+./configure --host=x86_64-w64-mingw32
+make
+~~~
+
+On Windows builds `htop` currently uses the `unsupported` platform backend.
+This is enough to validate the UI and packaging flow in MSYS2, but process
+enumeration and platform metrics are not implemented yet.
+
 ### Compile from source:
 To compile from source, download from the Git repository (`git clone` or downloads from [GitHub releases](https://github.com/htop-dev/htop/releases/)), then run:
 ~~~ shell
